@@ -1,4 +1,4 @@
-name: Build Flet Windows App
+name: Build Single EXE (flet pack)
 
 on:
   push:
@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Скачивание кода из репозитория
+      - name: Скачивание кода
         uses: actions/checkout@v4
 
       - name: Установка Python
@@ -18,22 +18,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Установка Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          flutter-version: '3.47.9' # Версия, которую запросил flet-cli 1.1.4
-
-      - name: Установка зависимостей проекта
+      - name: Установка зависимостей и PyInstaller
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install pyinstaller
 
-      - name: Сборка Windows приложения
-        run: flet build windows --yes # Флаг --yes отключает интерактивные запросы
+      - name: Сборка в один EXE
+        run: flet pack main.py --name "EloApp" --yes
 
-      - name: Загрузка готового архива
+      - name: Загрузка готового EXE
         uses: actions/upload-artifact@v4
         with:
-          name: Windows-App-Build
-          path: build/windows/
+          name: Windows-Single-EXE
+          path: dist/EloApp.exe
