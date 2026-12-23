@@ -2,8 +2,8 @@ name: Build Flet Windows App
 
 on:
   push:
-    branches: [ main, master ] # Запуск при пуше в main или master
-  workflow_dispatch:          # Позволяет запускать сборку вручную кнопкой
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,7 +22,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.44.4' # Та же версия, что у вас на Ubuntu
+          flutter-version: '3.47.9' # Версия, которую запросил flet-cli 1.1.4
 
       - name: Установка зависимостей проекта
         run: |
@@ -30,7 +30,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Сборка Windows приложения
-        run: flet build windows
+        run: flet build windows --yes # Флаг --yes отключает интерактивные запросы
 
       - name: Загрузка готового архива
         uses: actions/upload-artifact@v4
