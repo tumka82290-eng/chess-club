@@ -25,7 +25,7 @@ jobs:
           pip install pyinstaller
 
       - name: Сборка в один EXE
-        run: flet pack main.py --name "EloApp" --yes
+        run: flet pack src/main.py --name "EloApp" --yes
 
       - name: Загрузка готового EXE
         uses: actions/upload-artifact@v4
