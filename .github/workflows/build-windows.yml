@@ -1,0 +1,39 @@
+name: Build Flet Windows App
+
+on:
+  push:
+    branches: [ main, master ] # Запуск при пуше в main или master
+  workflow_dispatch:          # Позволяет запускать сборку вручную кнопкой
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Скачивание кода из репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Установка Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.44.4' # Та же версия, что у вас на Ubuntu
+
+      - name: Установка зависимостей проекта
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Сборка Windows приложения
+        run: flet build windows
+
+      - name: Загрузка готового архива
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-App-Build
+          path: build/windows/

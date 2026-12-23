@@ -1,0 +1,14 @@
+[project]
+name = "chess-club"
+version = "3.1.1"
+description = "Калькулятор Эло, игроки, подбор соперника и турнир"
+requires-python = ">=3.11"
+dependencies = ["flet>=1.1,<2"]
+
+[tool.flet]
+product = "Chess Club"
+org = "com.example"
+
+[tool.flet.app]
+path = "src"
+exclude = ["storage", "__pycache__"]
